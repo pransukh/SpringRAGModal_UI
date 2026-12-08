@@ -1,0 +1,42 @@
+<main class="min-h-screen bg-slate-100 px-4 py-10">
+  <section class="mx-auto max-w-2xl rounded-2xl bg-white p-8 shadow-xl">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">HaadiTech</p>
+        <h1 class="mt-2 text-3xl font-bold text-gray-900">Welcome to your dashboard</h1>
+      </div>
+      <button
+        type="button"
+        (click)="logout()"
+        [disabled]="loggingOut()"
+        class="rounded-lg border border-gray-300 px-4 py-2 font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-wait disabled:opacity-60"
+      >
+        {{ loggingOut() ? 'Signing out...' : 'Sign out' }}
+      </button>
+    </div>
+
+    @if (logoutError()) {
+      <p role="alert" class="mt-4 rounded-lg bg-red-50 p-4 text-red-700">{{ logoutError() }}</p>
+    }
+
+    @if (user(); as profile) {
+      <div class="mt-8 flex items-center gap-4 rounded-xl bg-slate-50 p-5">
+        @if (profile.picture) {
+          <img
+            [src]="profile.picture"
+            [alt]="profile.name"
+            class="h-16 w-16 rounded-full object-cover"
+          />
+        }
+        <div>
+          <h2 class="text-xl font-semibold text-gray-900">{{ profile.name }}</h2>
+          <p class="mt-1 text-gray-600">{{ profile.email }}</p>
+        </div>
+      </div>
+    } @else if (error()) {
+      <p role="alert" class="mt-8 rounded-lg bg-red-50 p-4 text-red-700">{{ error() }}</p>
+    } @else {
+      <p class="mt-8 text-gray-600">Loading your profile...</p>
+    }
+  </section>
+</main>
