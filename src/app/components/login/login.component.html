@@ -1,25 +1,119 @@
-<main class="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-10">
-  <section class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
-    <header class="mb-8 text-center">
-      <div class="mx-auto mb-4 flex h-14 items-center justify-center rounded-2xl bg-indigo-600">
-        <span class="text-2xl font-bold text-white">HaadiTech</span>
-      </div>
-      <h1 class="text-3xl font-bold text-gray-900">Sign in</h1>
-      <p class="mt-2 text-gray-500">Sign in with your Google account to continue.</p>
-    </header>
+<main class="login-page">
+  <div class="login-orb login-orb--blue" aria-hidden="true"></div>
+  <div class="login-orb login-orb--violet" aria-hidden="true"></div>
+  <div class="login-orb login-orb--cyan" aria-hidden="true"></div>
 
-    <button
-      type="button"
-      (click)="signIn()"
-      class="flex w-full items-center justify-center gap-3 rounded-lg border border-gray-300 px-4 py-3 font-medium text-gray-700 transition hover:bg-gray-50"
-    >
-      <svg class="h-5 w-5" viewBox="0 0 48 48" aria-hidden="true">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.86 46.98 31.72 46.98 24.55z"/>
-        <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      Continue with Google
-    </button>
-  </section>
+  <div class="login-layout">
+    <section class="login-intro" aria-labelledby="intro-heading">
+      <a class="brand" href="/" target="_blank" rel="noopener noreferrer" aria-label="SohalBrothers Home">
+        <img class="brand-logo" src="SohalBrothersName.svg" alt="SohalBrothers">
+        <span class="brand-caption">AI workspace</span>
+      </a>
+
+      <div class="intro-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Your ideas, backed by your documents
+        </p>
+        <h1 id="intro-heading" class="tracking-[2rem]">
+          Your knowledge.
+          <span>One question away.</span>
+        </h1>
+        <p class="intro-description">
+          Bring your files together, explore what’s inside, and ask questions in a workspace built around your knowledge.
+        </p>
+
+        <div class="feature-list" aria-label="What you can do">
+          <article class="feature-card">
+            <span class="feature-icon feature-icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span>
+              <strong>Bring your files</strong>
+              <span>Upload PDFs, Word documents, and text files.</span>
+            </span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon feature-icon--violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 5.75A2.75 2.75 0 0 1 7.75 3h8.5A2.75 2.75 0 0 1 19 5.75v7.5A2.75 2.75 0 0 1 16.25 16H11l-5 4v-4.25a2.75 2.75 0 0 1-1-2.1v-7.9Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <path d="M8 8h8M8 11.5h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>
+              <strong>Ask with context</strong>
+              <span>Explore your knowledge with document-based questions.</span>
+            </span>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon feature-icon--cyan" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2.5 2.5 0 0 1-2.5-2.5v-11Z" stroke="currentColor" stroke-width="1.7"/>
+                <path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>
+              <strong>Stay organized</strong>
+              <span>Manage and browse your uploaded files in one place.</span>
+            </span>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="login-card" aria-labelledby="login-heading">
+      <div class="card-sparkle card-sparkle--one" aria-hidden="true">✦</div>
+      <div class="card-sparkle card-sparkle--two" aria-hidden="true">✧</div>
+
+      <span class="welcome-badge">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="m10 1.5 1.8 6.7 6.7 1.8-6.7 1.8L10 18.5l-1.8-6.7L1.5 10l6.7-1.8L10 1.5Z" fill="currentColor"/>
+        </svg>
+        Your workspace is waiting
+      </span>
+
+      <h2 id="login-heading">Welcome back</h2>
+      <p class="login-description">Sign in to pick up where your knowledge work begins.</p>
+
+      <button type="button" (click)="signIn()" class="google-button">
+        <svg class="google-icon" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 37.86 46.98 31.72 46.98 24.55z"/>
+          <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.55 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Continue with Google
+        <svg class="button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="login-divider"><span>QUICK & SECURE</span></div>
+      <p class="login-note">
+        <span class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none">
+            <rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M6.5 8.5V6a3.5 3.5 0 0 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        Continue securely with your Google account. No separate password needed.
+      </p>
+    </section>
+  </div>
+
+  <footer class="mx-auto mt-8 flex w-full max-w-[1120px] flex-col items-center justify-between gap-3 border-t border-slate-300/50 pt-4 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
+    <span>Powered by HaadiTech ©2026. All rights reserved.</span>
+    <span class="inline-flex items-center gap-2">
+      Powered by
+      <a href="https://www.haaditech.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-indigo-700 no-underline transition hover:text-indigo-800">
+        <img src="/14x12.svg" alt="" class="object-contain">
+        www.HaadiTech.com
+      </a>
+    </span>
+  </footer>
 </main>

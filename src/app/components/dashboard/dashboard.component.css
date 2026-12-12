@@ -1,0 +1,139 @@
+:host {
+  display: block;
+}
+
+.dashboard-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 9% 12%, rgb(219 234 254 / 78%), transparent 34rem),
+    radial-gradient(ellipse at 88% 90%, rgb(237 233 254 / 82%), transparent 38rem),
+    linear-gradient(135deg, #f8fbff 0%, #f5f7ff 47%, #fbfaff 100%);
+}
+
+.dashboard-ambient {
+  position: fixed;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  inset: 0;
+}
+
+.dashboard-texture {
+  position: absolute;
+  opacity: 0.22;
+  background-image: radial-gradient(circle, rgb(81 100 160 / 22%) 0.7px, transparent 0.9px);
+  background-size: 24px 24px;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
+}
+
+.dashboard-orb {
+  position: absolute;
+  width: clamp(16rem, 28vw, 25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.42;
+  animation: dashboard-drift 17s ease-in-out infinite alternate;
+}
+
+.dashboard-orb--blue {
+  top: 5%;
+  left: 9%;
+  background: rgb(96 165 250 / 42%);
+}
+
+.dashboard-orb--violet {
+  right: 7%;
+  bottom: 3%;
+  background: rgb(167 139 250 / 40%);
+  animation-delay: -6s;
+}
+
+.dashboard-orb--cyan {
+  top: 42%;
+  right: 34%;
+  width: clamp(10rem, 18vw, 16rem);
+  background: rgb(103 232 249 / 36%);
+  animation-delay: -10s;
+}
+
+.dashboard-glass-header {
+  background: rgb(255 255 255 / 68%);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 8px 32px rgb(65 82 145 / 5%);
+}
+
+.dashboard-glass-surface {
+  border-color: rgb(255 255 255 / 82%);
+  background: linear-gradient(145deg, rgb(255 255 255 / 76%), rgb(255 255 255 / 57%));
+  box-shadow: 0 18px 48px rgb(58 72 132 / 8%), inset 0 1px 0 rgb(255 255 255 / 90%);
+  backdrop-filter: blur(22px);
+}
+
+.dashboard-glass-popover {
+  background: rgb(255 255 255 / 84%);
+  backdrop-filter: blur(24px);
+}
+
+.dashboard-glass-footer {
+  background: rgb(247 249 255 / 68%);
+  backdrop-filter: blur(18px);
+}
+
+.dashboard-glass-input {
+  background: rgb(255 255 255 / 74%);
+  backdrop-filter: blur(12px);
+}
+
+.dashboard-dropzone {
+  background-image: linear-gradient(145deg, rgb(255 255 255 / 50%), rgb(241 244 255 / 42%));
+  backdrop-filter: blur(14px);
+}
+
+.dashboard-primary-button {
+  border: 0;
+  background-image: linear-gradient(105deg, #5269ec 0%, #7763df 52%, #388ed6 100%);
+  box-shadow: 0 8px 20px rgb(92 103 220 / 20%);
+}
+
+.dashboard-primary-button:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 11px 26px rgb(92 103 220 / 28%);
+}
+
+.dashboard-progress-indeterminate {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 0;
+  width: 35%;
+  border-radius: inherit;
+  animation: dashboard-progress-slide 1.4s ease-in-out infinite;
+}
+
+@keyframes dashboard-drift {
+  from {
+    transform: translate3d(-12px, -10px, 0) scale(0.96);
+  }
+  to {
+    transform: translate3d(20px, 18px, 0) scale(1.05);
+  }
+}
+
+@keyframes dashboard-progress-slide {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(310%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-orb,
+  .dashboard-progress-indeterminate {
+    animation: none;
+  }
+}
